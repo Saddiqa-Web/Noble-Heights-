@@ -11,7 +11,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 
-<body class="bg-gray-900 text-gray-100 font-['poppins']">
+<body class="bg-gray-900 text-gray-100 font-['poppins'] flex flex-col min-h-screen">
 
     <div class="bg-gray-700 flex flex-col md:flex-row items-center justify-between px-4 md:px-6 py-3 md:py-4 sticky top-0 z-50 text-white gap-3 md:gap-0">
         <div class="flex items-center gap-1 flex-wrap justify-center md:justify-start">
@@ -79,18 +79,24 @@
         </div>
     </nav>
 
-    <section class="min-h-[90vh] md:h-screen w-full relative flex items-center justify-center md:justify-start">
-        <img src="./schoolbg11.png" alt="Background" class="absolute inset-0 h-full w-full object-cover">
-        <div class="absolute inset-0 bg-black/40 flex items-center justify-center md:justify-start px-4 md:px-12 py-10 md:py-0">
-            <div class="bg-white/30 backdrop-blur-md w-full max-w-2xl p-6 md:p-8 flex flex-col gap-4 rounded-lg text-center md:text-left items-center md:items-start md:ml-10 leading-relaxed">
-                <h1 class="text-3xl md:text-5xl font-bold text-white mb-2">Welcome to Our School</h1>
-                <p class="text-white text-lg md:text-[1.35rem] leading-relaxed">
+    <section class="relative w-full min-h-[85vh] md:h-[90vh] flex items-center bg-gray-800 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="./schoolbg11.png" alt="Background" class="w-full h-full object-cover object-center scale-100 md:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-black/45"></div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 py-12 md:py-16 flex justify-center md:justify-start">
+            <div class="bg-white/10 backdrop-blur-md w-full max-w-md md:max-w-3xl p-6 md:p-10 flex flex-col gap-4 rounded-xl border border-white/20 text-center md:text-left items-center md:items-start md:ml-10 shadow-2xl">
+                <h1 class="text-3xl md:text-5xl font-bold text-white leading-tight">Welcome to Our School</h1>
+                <p class="text-gray-200 text-base md:text-2xl leading-relaxed">
                     We are committed to providing quality education in a safe, disciplined, and supportive environment. Our focus is on academic excellence along with character building.
                 </p>
-                <p class="text-white text-sm md:text-base leading-relaxed">
+                <p class="text-gray-300 text-sm md:text-lg leading-relaxed">
                     Join us to give your child the best learning experience with modern teaching methods and dedicated staff.
                 </p>
-                <button class="px-6 py-2 bg-blue-500 text-white rounded-2xl hover:bg-blue-700 mt-4 cursor-pointer transition">Learn More</button>
+                <button class="px-6 py-2.5 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition mt-4 shadow-lg text-base md:text-lg">
+                    Learn More
+                </button>
             </div>
         </div>
     </section>
@@ -192,12 +198,12 @@
                 drawer.classList.remove('hidden');
                 drawer.classList.add('flex');
                 icon.classList.remove('fa-bars');
-                icon.classList.add('fa-xmark'); // Changes icon to close (X)
+                icon.classList.add('fa-xmark');
             } else {
                 drawer.classList.remove('flex');
                 drawer.classList.add('hidden');
                 icon.classList.remove('fa-xmark');
-                icon.classList.add('fa-bars'); // Changes icon back to burger
+                icon.classList.add('fa-bars');
             }
         }
 
@@ -258,27 +264,13 @@
 
             const doc = iframe.contentWindow.document;
             doc.open();
-            doc.write(`
-                <!DOCTYPE html>
-                <html>
-                <head>
-                    <title>${title}</title>
-                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                    <link href="./output.css" rel="stylesheet">
-                    <style>
-                        body { margin: 0; padding: 20px; background: white; }
-                        @media print { body { font-size: 12px; } }
-                    </style>
-                </head>
-                <body>
-                    ${contentHtml}
-                    <script>
-                        window.onload = function() { window.print(); }
-                    <\/script>
-                </body>
-                </html>
-            `);
+            doc.write('<!DOCTYPE html><html><head><title>' + title + '</title><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="./output.css" rel="stylesheet"><style>body { margin: 0; padding: 20px; background: white; } @media print { body { font-size: 12px; } }</style></head><body>' + contentHtml + '<\/body><\/html>');
             doc.close();
+
+            setTimeout(() => {
+                iframe.contentWindow.focus();
+                iframe.contentWindow.print();
+            }, 500);
         }
     </script>
 </body>
